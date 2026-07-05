@@ -1,0 +1,23 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/wan?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8
+    driver-class-name: com.mysql.jdbc.Driver
+    username: root
+    password: li2126782981
+  cloud:
+    nacos:
+      server-addr: localhost:8848
+
+feign:
+  # 禁用 Apache HttpClient，使用默认的 JDK HttpURLConnection
+  httpclient:
+    enabled: false
+  okhttp:
+    enabled: false
+  circuitbreaker:
+    enabled: true # 启用熔断器
